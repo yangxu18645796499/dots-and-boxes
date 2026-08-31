@@ -1,73 +1,40 @@
-# React + TypeScript + Vite
+# 前端
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript 客户端。它展示服务端广播的 RoomState，并把用户操作转换为 Socket 事件。
 
-Currently, two official plugins are available:
+## 源码结构
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+    src/
+      App.tsx              页面编排和跨区域派生状态
+      config/              服务地址、存储键和运行限制
+      domain/              规则与 AI 策略文本
+      features/            按功能划分的展示组件和 AI 请求实现
+      hooks/               Socket 订阅、房间命令、AI 自动行动
+      services/            sessionStorage、localStorage、URL
+      state/               最小 Zustand 全局状态
+      styles/              基础样式和页面组件样式
+      types/               客户端使用的房间与消息类型
+      utils/               棋盘输入和历史回放计算
+      main.tsx             React 挂载入口
 
-## React Compiler
+    tests/integration/     需要运行中服务端的 Socket 回归
+    tools/                 人工联调脚本
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 常用命令
 
-## Expanding the ESLint configuration
+    npm run dev
+    npm run build
+    npm run lint
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+集成测试脚本见 package.json 的 test:* 命令。
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 查找功能
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- 页面布局：src/App.tsx
+- 创建、加入、落子和聊天等操作：src/hooks/useRoomActions.ts
+- 服务端消息订阅与重连：src/hooks/useGameSocket.ts
+- AI 自动行动：src/hooks/useAiPlayer.ts
+- 棋盘渲染：src/features/game/GameBoard.tsx
+- 浏览器会话：src/services/browserSession.ts
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+修改协议字段时，需要同步检查服务端 src/domain/types.ts。

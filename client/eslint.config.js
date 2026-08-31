@@ -1,3 +1,7 @@
+/**
+ * 前端静态检查配置。
+ * 结构：忽略构建产物，对 TypeScript/TSX 启用基础规则、React Hooks 规则和 Vite 热更新规则。
+ */
 import js from '@eslint/js'
 import globals from 'globals'
 import reactHooks from 'eslint-plugin-react-hooks'

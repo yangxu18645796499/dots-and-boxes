@@ -7,10 +7,14 @@
     "dev": "vite --host",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:restart": "node tests/integration/restart.mjs",
+    "test:proposal": "node tests/integration/board-proposal.mjs",
+    "test:rounds": "node tests/integration/multi-round.mjs",
+    "test:reconnect": "node tests/integration/reconnect.mjs",
+    "tool:b-player": "node tools/b-player.mjs"
   },
   "dependencies": {
-    "framer-motion": "^12.35.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "socket.io-client": "^4.8.3",
