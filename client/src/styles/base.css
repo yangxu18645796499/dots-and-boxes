@@ -1,0 +1,15 @@
+/**
+ * 浏览器基础样式。
+ * 结构：设置页面尺寸、默认字体、背景和全局盒模型；具体组件样式位于 app.css。
+ */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--page-bg);
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
