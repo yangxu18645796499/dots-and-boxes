@@ -11,13 +11,15 @@
 使用 Node.js 22.12 或更新版本。在仓库根目录执行：
 
 ```sh
-npm install
+npm ci
 npm ci --prefix client
-npm install --prefix server
+npm ci --prefix server
 npm run dev
 ```
 
 前端默认在 `http://localhost:5173`，后端默认在 `http://localhost:3001`，探活地址为 `http://localhost:3001/health`。前端可通过 `client/.env.local` 设置 `VITE_SERVER_URL`，可参考 [配置示例](client/.env.example)。未设置时会使用当前页面的协议及主机名和 3001 端口，本机访问时连接 localhost。
+
+根目录、`client/` 和 `server/` 各自提交 `package.json` 与 `package-lock.json`。`npm ci` 根据锁文件重建本地依赖，`node_modules/` 和 `dist/` 由 Git 忽略。
 
 ## 验证
 

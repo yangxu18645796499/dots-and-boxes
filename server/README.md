@@ -1,6 +1,6 @@
 # 后端
 
-Node.js、Express 和 Socket.IO 服务。开发运行 `npm run dev`，部署时运行 `npm run build` 和 `npm start`。端口使用 `PORT`，默认 3001。
+Node.js、Express 和 Socket.IO 服务。开发运行 `npm run dev`。构建前在本目录运行 `npm ci --include=dev` 安装锁定依赖，再运行 `npm run build` 和 `npm start`。构建脚本调用本项目安装的 TypeScript。端口使用 `PORT`，默认 3001。
 
 - `src/domain/` 处理房间状态、棋盘规则与计分，`src/socket/` 校验事件并广播最新状态。
 - `src/http/` 提供 `GET /health` 和 `POST /ai/relay`。
