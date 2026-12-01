@@ -1,15 +1,157 @@
 /**
- * 浏览器基础样式。
- * 结构：设置页面尺寸、默认字体、背景和全局盒模型；具体组件样式位于 app.css。
+ * 设计令牌与全局基础样式。
+ *
+ * 遵循 Editorial Tech Minimalist 视觉规范：
+ * - 纸质中性底色与低饱和语义强调色；
+ * - 完整的浅色 / 深色主题令牌；
+ * - 统一的字体家族、字号比例、间距、1px 细线边框与动效时长。
  */
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  background: var(--page-bg);
-  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surface & Neutrals — Archival Paper */
+  --bg-canvas: #f5f4ee;
+  --bg-surface: #faf9f5;
+  --bg-subtle: #edece4;
+  --bg-inset: #e4e2d8;
+  --bg-backdrop: rgba(23, 23, 21, 0.42);
+
+  /* Ink & Typography */
+  --ink-primary: #171715;
+  --ink-secondary: #525049;
+  --ink-muted: #7f7c73;
+  --ink-inverse: #faf9f5;
+
+  /* Borders */
+  --border-hairline: #d6d3c8;
+  --border-strong: #b4b0a2;
+
+  /* Player Accents — Muted Blueprint & Terracotta */
+  --side-a: #28558c;
+  --side-a-tint: rgba(40, 85, 140, 0.12);
+  --side-a-hover: rgba(40, 85, 140, 0.38);
+  --side-b: #b34a28;
+  --side-b-tint: rgba(179, 74, 40, 0.12);
+  --side-b-hover: rgba(179, 74, 40, 0.38);
+
+  /* Semantic Status */
+  --status-ok: #2c6e49;
+  --status-ok-tint: rgba(44, 110, 73, 0.12);
+  --status-warn: #9c6615;
+  --status-danger: #a63434;
+  --status-danger-tint: rgba(166, 52, 52, 0.1);
+
+  /* Board Drafting Tokens */
+  --dot-color: #1f1f1c;
+  --edge-idle: #d5d2c6;
+  --box-empty: #f0efe8;
+  --grid-paper-dot: rgba(23, 23, 21, 0.08);
 }
 
-* {
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surface & Neutrals — Industrial Graphite */
+  --bg-canvas: #111210;
+  --bg-surface: #161715;
+  --bg-subtle: #1d1f1c;
+  --bg-inset: #252724;
+  --bg-backdrop: rgba(8, 9, 8, 0.68);
+
+  /* Ink & Typography */
+  --ink-primary: #eceae2;
+  --ink-secondary: #a8a59b;
+  --ink-muted: #737168;
+  --ink-inverse: #141513;
+
+  /* Borders */
+  --border-hairline: #2b2d29;
+  --border-strong: #464942;
+
+  /* Player Accents — Muted Dark Mode */
+  --side-a: #6899d6;
+  --side-a-tint: rgba(104, 153, 214, 0.16);
+  --side-a-hover: rgba(104, 153, 214, 0.42);
+  --side-b: #dd7d5d;
+  --side-b-tint: rgba(221, 125, 93, 0.16);
+  --side-b-hover: rgba(221, 125, 93, 0.42);
+
+  /* Semantic Status */
+  --status-ok: #5ba97d;
+  --status-ok-tint: rgba(91, 169, 125, 0.16);
+  --status-warn: #d49c45;
+  --status-danger: #d96b6b;
+  --status-danger-tint: rgba(217, 107, 107, 0.14);
+
+  /* Board Drafting Tokens */
+  --dot-color: #dedbd2;
+  --edge-idle: #2f312c;
+  --box-empty: #1a1b19;
+  --grid-paper-dot: rgba(236, 234, 226, 0.07);
+}
+
+:root {
+  --font-serif: "Newsreader", "Georgia", "Songti SC", serif;
+  --font-sans:
+    "IBM Plex Sans", "PingFang SC", "Microsoft YaHei", -apple-system,
+    BlinkMacSystemFont, sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+
+  --ease-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --ease-mid: 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ink-primary);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

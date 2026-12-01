@@ -8,8 +8,8 @@
  *
  * 本文件只定义数据形状，不保存状态、不发请求，便于核对前后端协议字段。
  */
-export type PlayerSymbol = 'A' | 'B';
-export type GameStatus = 'waiting' | 'rolling' | 'playing' | 'finished';
+export type PlayerSymbol = "A" | "B";
+export type GameStatus = "waiting" | "rolling" | "playing" | "finished";
 
 export type Player = {
   id: string;
@@ -30,7 +30,7 @@ export type RoundHistoryItem = {
   boardRows: number;
   boardCols: number;
   starter: PlayerSymbol | null;
-  winner: PlayerSymbol | 'draw' | null;
+  winner: PlayerSymbol | "draw" | null;
   scores: Record<PlayerSymbol, number>;
   finalClaimedEdges: Record<string, PlayerSymbol>;
   finalClaimedBoxes: Record<string, PlayerSymbol>;
@@ -44,12 +44,12 @@ export type ChatMessage = {
   senderName: string;
   message: string;
   timestamp: number;
-  kind?: 'text' | 'board-proposal';
+  kind?: "text" | "board-proposal";
   proposal?: {
     id: number;
     rows: number;
     cols: number;
-    status: 'pending' | 'accepted' | 'rejected';
+    status: "pending" | "accepted" | "rejected";
   };
 };
 
@@ -64,6 +64,7 @@ export type RoomState = {
   diceRolls?: Record<PlayerSymbol, number | null>;
   claimedEdges: Record<string, PlayerSymbol>;
   claimedBoxes: Record<string, PlayerSymbol>;
+  moveOrder?: string[];
   scores: Record<PlayerSymbol, number>;
   roundNumber: number;
   seriesScore: Record<PlayerSymbol, number>;
@@ -75,7 +76,7 @@ export type RoomState = {
   specAgreed?: boolean;
   specAgreedOnce?: boolean;
   status: GameStatus;
-  winner: PlayerSymbol | 'draw' | null;
+  winner: PlayerSymbol | "draw" | null;
 };
 
 export type SessionState = {

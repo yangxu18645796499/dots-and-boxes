@@ -1,13 +1,47 @@
 <!--
-  前端 HTML 外壳：提供页面元信息与 #root 挂载点，实际界面由 src/main.tsx 启动的 React 应用生成。
+  前端 HTML 外壳：提供页面元信息、主题与图标防闪烁初始化与 #root 挂载点。
+  不加载外部阻塞字体 CDN，确保纯局域网与无代理环境下首屏秒开。
 -->
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/dots-and-boxes.svg" />
+    <link
+      id="app-favicon"
+      rel="icon"
+      type="image/svg+xml"
+      href="/dots-and-boxes.svg"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dots and Boxes</title>
+    <title>Dots &amp; Boxes</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("dots_and_boxes_theme_v1");
+          var theme =
+            saved === "dark" || saved === "light"
+              ? saved
+              : window.matchMedia &&
+                  window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+          var link = document.getElementById("app-favicon");
+          if (link) {
+            var currentHref =
+              link.getAttribute("href") || "/dots-and-boxes.svg";
+            var baseDir = currentHref.replace(/[^/]+$/, "");
+            var fileName =
+              theme === "dark"
+                ? "dots-and-boxes-dark.svg"
+                : "dots-and-boxes-light.svg";
+            link.setAttribute("href", baseDir + fileName);
+          }
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

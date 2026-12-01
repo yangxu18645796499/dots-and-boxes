@@ -1,10 +1,10 @@
 /**
  * 多局统计与历史选择面板。
  *
- * 结构：系列比分摘要、按倒序排列的历史局列表，以及返回当前对局按钮。
+ * 结构：系列比分账本、倒序历史局列表与返回实时对局控制。
  * 回放步骤由 GameBoard 管理，本组件只选择要查看的局次。
  */
-import type { RoundHistoryItem } from '../../types/game';
+import type { RoundHistoryItem } from "../../types/game";
 
 type Props = {
   history: RoundHistoryItem[];
@@ -16,41 +16,87 @@ type Props = {
 
 export function HistoryPanel(props: Props) {
   return (
-    <section className="side-section history-section">
-      <div className="side-title">对战统计</div>
-      <div className="history-summary">
-        <span className="series-count">共 {props.history.length} 局</span>
-        <div className="series-score">
-          <span className="series-side series-a">A</span>
-          <span className="series-num">{props.seriesScore.A}</span>
-          <span className="series-sep">:</span>
-          <span className="series-num">{props.seriesScore.B}</span>
-          <span className="series-side series-b">B</span>
+    <section className="rail-section history-rail" aria-label="对战记录">
+      <div className="section-head">
+        <span className="section-index">03</span>
+        <h2 className="section-title">对战记录</h2>
+        <span className="section-meta">
+          {String(props.history.length).padStart(2, "0")} RDS
+        </span>
+      </div>
+
+      <div className="series-ledger">
+        <div className="ledger-side ledger-a">
+          <span className="ledger-tag">SIDE A</span>
+          <strong className="ledger-num">{props.seriesScore.A}</strong>
+        </div>
+        <span className="ledger-sep" aria-hidden="true">
+          :
+        </span>
+        <div className="ledger-side ledger-b">
+          <strong className="ledger-num">{props.seriesScore.B}</strong>
+          <span className="ledger-tag">SIDE B</span>
         </div>
       </div>
-      {props.history.length === 0 && <div className="history-empty">暂无历史对局</div>}
-      <div className="history-list">
-        {props.history
-          .slice()
-          .sort((a, b) => b.roundNumber - a.roundNumber)
-          .map((item) => {
-            const winner = item.winner === 'draw' ? '平局' : item.winner ? `${item.winner} 胜` : '-';
-            return (
-              <button
-                key={item.roundNumber}
-                type="button"
-                className={`history-item ${props.selectedRound === item.roundNumber ? 'history-item-active' : ''}`}
-                onClick={() => props.onSelectRound(item.roundNumber)}
-              >
-                <div className="history-item-head">第 {item.roundNumber} 局 · {item.boardRows}*{item.boardCols}</div>
-                <div>先手 {item.starter ?? '-'} · 比分 A {item.scores.A} - B {item.scores.B} · {winner}</div>
-              </button>
-            );
-          })}
-      </div>
+
+      {props.history.length === 0 ? (
+        <div className="history-empty">
+          尚无完结局次，完赛后可点击条目逐步回放。
+        </div>
+      ) : (
+        <div className="history-list">
+          {props.history
+            .slice()
+            .sort((a, b) => b.roundNumber - a.roundNumber)
+            .map((item) => {
+              const winnerLabel =
+                item.winner === "draw"
+                  ? "DRAW"
+                  : item.winner
+                    ? `${item.winner} WIN`
+                    : "—";
+              const isSelected = props.selectedRound === item.roundNumber;
+              return (
+                <button
+                  key={item.roundNumber}
+                  type="button"
+                  className={`history-row ${isSelected ? "is-active" : ""}`}
+                  onClick={() =>
+                    props.onSelectRound(isSelected ? null : item.roundNumber)
+                  }
+                >
+                  <div className="history-row-top">
+                    <span className="history-round">
+                      R{String(item.roundNumber).padStart(2, "0")}
+                    </span>
+                    <span className="history-spec">
+                      {item.boardRows}×{item.boardCols}
+                    </span>
+                    <span
+                      className={`history-outcome outcome-${item.winner ?? "none"}`}
+                    >
+                      {winnerLabel}
+                    </span>
+                  </div>
+                  <div className="history-row-sub">
+                    <span>先手 {item.starter ?? "—"}</span>
+                    <span className="mono-score">
+                      A {item.scores.A} — B {item.scores.B}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+        </div>
+      )}
+
       {props.viewingHistory && (
-        <button type="button" className="secondary block-btn" onClick={() => props.onSelectRound(null)}>
-          返回当前对局
+        <button
+          type="button"
+          className="btn btn-secondary btn-block"
+          onClick={() => props.onSelectRound(null)}
+        >
+          返回实时对局
         </button>
       )}
     </section>

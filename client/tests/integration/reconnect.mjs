@@ -4,7 +4,7 @@
  * 运行前需要本机 3001 端口已有服务端。
  */
 import { io } from 'socket.io-client';
-const URL = 'http://localhost:3001';
+const URL = process.env.TEST_SERVER_URL || 'http://localhost:3001';
 function emitAck(socket, event, payload) {
   return new Promise((resolve, reject) => {
     const t = setTimeout(() => reject(new Error('ack timeout ' + event)), 6000);

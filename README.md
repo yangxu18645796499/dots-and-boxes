@@ -1,85 +1,41 @@
 # Dots and Boxes
 
-一个房间制点格棋 Web 项目。前端负责交互和展示，后端保存权威房间状态并校验所有操作。
+点格棋 Web 游戏，支持双人联机、只读旁观、房间聊天、多局比分和历史回放。
 
-## 主要功能
-
-- 双人实时对战、旁观模式和房间聊天
-- 2×2 到 8×8 棋盘，每局开始前由双方确认规格
-- 掷骰决定先手，成盒后继续行动
-- 本局重开、下一局投票、系列比分和历史回放
-- 断线后 90 秒内按玩家令牌恢复
-- OpenAI 兼容接口 AI 代打；未配置密钥时使用随机陪练
-
-## 目录
-
-    client/                 React 前端
-      src/features/         按房间、棋盘、聊天、AI 等功能组织的组件
-      src/hooks/            Socket、房间命令和 AI 状态机
-      src/services/         浏览器存储适配
-      src/state/            Zustand 全局状态
-      src/types/            前端协议类型
-      src/utils/            无副作用的棋盘工具
-      tests/integration/    Socket 集成回归脚本
-      tools/                人工联调工具
-
-    server/                 Node.js 服务端
-      src/domain/           棋盘规则、房间状态和领域类型
-      src/http/             HTTP 接口与 AI 中转
-      src/socket/           Socket 上下文和按功能拆分的事件处理器
-
-    docs/                   架构说明和历史迭代记录
-
-更细的说明见 [client/README.md](client/README.md)、[server/README.md](server/README.md) 和
-[docs/README.md](docs/README.md)。
+- 每局先协商棋盘规格（2×2 至 8×8），双方准备后掷骰决定先手。连边成盒后继续行动。
+- 双方可以投票重开本局或开启下一局。玩家暂时断线或主动离房后，席位保留 90 秒。
+- 棋盘任一边达到 6 格时可以开启 AI 代打。填写 API Key 后按配置调用兼容接口，留空则由随机陪练落子。
 
 ## 本地运行
 
-首次安装：
+使用 Node.js 22.12 或更新版本。在仓库根目录执行：
 
-    npm install
-    npm install --prefix client
-    npm install --prefix server
+```sh
+npm install
+npm ci --prefix client
+npm install --prefix server
+npm run dev
+```
 
-启动前后端：
+前端默认在 `http://localhost:5173`，后端默认在 `http://localhost:3001`，探活地址为 `http://localhost:3001/health`。前端可通过 `client/.env.local` 设置 `VITE_SERVER_URL`，可参考 [配置示例](client/.env.example)。未设置时会使用当前页面的协议及主机名和 3001 端口，本机访问时连接 localhost。
 
-    npm run dev
+## 验证
 
-- 前端：http://localhost:5173
-- 后端：http://localhost:3001
-- 探活：http://localhost:3001/health
+`npm run check` 依次运行前端 lint、服务端单测和前后端构建。启动本地后端后，可在仓库根目录运行四组 Socket 集成测试：
 
-生产构建：
+```sh
+npm run test:restart --prefix client
+npm run test:proposal --prefix client
+npm run test:rounds --prefix client
+npm run test:reconnect --prefix client
+```
 
-    npm run build
+集成测试默认连接 `http://localhost:3001`，可用 `TEST_SERVER_URL` 指向其他测试实例。
 
-提交前检查（前端 lint、服务端领域测试、前后端构建）：
+## 发布
 
-    npm run check
+生产前端由个人博客的 GitHub Pages 工作流构建，入口为 [Dots and Boxes](https://tisicstry.top/games/dots_and_boxes/)。博客工作流记录游戏的完整提交 SHA，构建后把 `client/dist/` 放到站点的 `games/dots_and_boxes/`。前端生产环境连接 Render 上的 Socket.IO 后端，地址由 [生产配置](client/.env.production) 提供。
 
-## 配置
+发布时先确认 Render 已运行审核通过的游戏提交，再更新并推送博客的版本 SHA。后端在内存中保存房间，重启会清空在线房间和历史。
 
-前端通过 VITE_SERVER_URL 指定服务端。未配置时：
-
-- 从 localhost 打开页面：连接 http://localhost:3001
-- 从局域网 IP 打开页面：连接相同主机名的 3001 端口
-
-示例见 client/.env.example。生产子路径由 client/vite.config.ts 配置。
-
-## 回归测试
-
-先启动服务端，再在 client/ 执行：
-
-    npm run test:restart
-    npm run test:proposal
-    npm run test:rounds
-    npm run test:reconnect
-
-这些脚本直接连接 3001 端口，验证重开、规格协商、多局历史和断线恢复。
-服务端不依赖网络的领域单元测试可在根目录执行 npm test。
-
-## 状态边界
-
-- 客户端只发送操作意图，不能直接修改权威棋盘。
-- 服务端在内存中保存房间；服务重启后房间不会保留。
-- AI Key 保存在浏览器，本项目服务端只做单次请求中转，不持久化密钥。
+代码入口和数据流见 [项目架构](docs/architecture.md)，其余说明见 [文档索引](docs/README.md)。

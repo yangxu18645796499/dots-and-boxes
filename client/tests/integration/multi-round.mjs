@@ -5,7 +5,7 @@
  */
 import { io } from 'socket.io-client';
 
-const URL = 'http://localhost:3001';
+const URL = process.env.TEST_SERVER_URL || 'http://localhost:3001';
 const TIMEOUT = 8000;
 
 function connect() {

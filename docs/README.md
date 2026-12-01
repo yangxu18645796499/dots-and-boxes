@@ -1,19 +1,7 @@
 # 文档
 
-这里保存当前架构说明和已经完成的历史迭代记录。
+- [项目架构](architecture.md)说明前后端分工、房间状态、存储与部署。
+- [界面改版说明](ui-redesign-review.md)记录问题、对应改动和验证范围。
+- [第一轮迭代摘要](history/iteration-1/README.md)汇总历史设计决策及当时的验证。
 
-    docs/
-      README.md
-      architecture.md
-      history/
-        iteration-1/
-          README.md
-          01-ui.md
-          02-gameplay.md
-          03-multiplayer.md
-          04-ai.md
-
-- [architecture.md](architecture.md)：当前代码结构、状态流和事件分组。
-- [history/iteration-1/](history/iteration-1/README.md)：第一轮需求与实现记录，仅用于追溯。
-
-实际行为以代码和回归测试为准。修改模块边界或协议字段后，再更新架构文档。
+启动、测试和发布命令见 [项目 README](../README.md)。
